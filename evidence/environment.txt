@@ -1,0 +1,11 @@
+Captured: 2026-11-30T22:18:54Z
+Commit: 54108c5b85212156f419033b4e26db553abf78c9
+Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+
+8.0.428 [/opt/msdotnet/sdk]
+10.0.404 [/opt/msdotnet/sdk]
+Microsoft.AspNetCore.App 8.0.34 [/opt/msdotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 10.0.15 [/opt/msdotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 8.0.34 [/opt/msdotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.15 [/opt/msdotnet/shared/Microsoft.NETCore.App]

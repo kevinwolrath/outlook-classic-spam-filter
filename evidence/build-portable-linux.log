@@ -1,0 +1,14 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SpamFilter.Outlook.IntegrationTests -> /home/user/outlook-classic-spam-filter/tests/SpamFilter.Outlook.IntegrationTests/bin/Release/net48/SpamFilter.Outlook.IntegrationTests.dll
+  SpamFilter.Core -> /home/user/outlook-classic-spam-filter/src/SpamFilter.Core/bin/Release/netstandard2.0/SpamFilter.Core.dll
+  SpamFilter.Storage -> /home/user/outlook-classic-spam-filter/src/SpamFilter.Storage/bin/Release/netstandard2.0/SpamFilter.Storage.dll
+  SpamFilter.UI -> /home/user/outlook-classic-spam-filter/src/SpamFilter.UI/bin/Release/net48/SpamFilter.UI.dll
+/home/user/outlook-classic-spam-filter/tests/SpamFilter.Tests/Acceptance/Req14_DuplicateEventTests.cs(23,13): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/home/user/outlook-classic-spam-filter/tests/SpamFilter.Tests/SpamFilter.Tests.csproj::TargetFramework=net8.0]
+  SpamFilter.Tests -> /home/user/outlook-classic-spam-filter/tests/SpamFilter.Tests/bin/Release/net8.0/SpamFilter.Tests.dll
+  OutlookCompileCheck -> /home/user/outlook-classic-spam-filter/tools/OutlookCompileCheck/bin/Release/net48/SpamFilter.Outlook.CompileCheck.dll
+Build succeeded.
+/home/user/outlook-classic-spam-filter/tests/SpamFilter.Tests/Acceptance/Req14_DuplicateEventTests.cs(23,13): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/home/user/outlook-classic-spam-filter/tests/SpamFilter.Tests/SpamFilter.Tests.csproj::TargetFramework=net8.0]
+    1 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:02.54

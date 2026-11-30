@@ -1,0 +1,5 @@
+# WiX 5 build attempt on Linux (2026-11-30T22:19:29Z)
+# Expected: WiX only supports Windows; the MSI must be built on Windows (build/build.ps1 or .github/workflows/windows-build.yml).
+    1 Error(s)
+/root/.nuget/packages/wixtoolset.sdk/5.0.2/tools/wix.targets(584,5): error MSB6006: "wix.exe" exited with code 1. [/home/user/outlook-classic-spam-filter/src/SpamFilter.Installer/SpamFilter.Installer.wixproj]
+wix.exe : warning WIX0000: The WiX Toolset only supports Windows. If you would like to help bring WiX to other platforms, join us at https://wixtoolset.org. All behavior after this point is undefined. [/home/user/outlook-classic-spam-filter/src/SpamFilter.Installer/SpamFilter.Installer.wixproj]

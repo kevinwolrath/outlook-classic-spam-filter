@@ -1,0 +1,22 @@
+# dotnet build tools/OutlookCompileCheck -c Release --no-incremental  (2026-11-30T22:19:11Z, commit 54108c5)
+# Compiles src/SpamFilter.Outlook/**/*.cs except ThisAddIn*.cs against Microsoft.Office.Interop.Outlook 15.0.4797.1004 and office.dll PIA.
+# Source files compiled:
+./AddInController.cs
+./Automation/Json.cs
+./Automation/SpamFilterAutomation.cs
+./Mail/ComRelease.cs
+./Mail/MailIntake.cs
+./Mail/MessageExtractor.cs
+./Mail/OutlookMailbox.cs
+./Mail/OutlookProps.cs
+./Properties/AssemblyInfo.cs
+./Ribbon/RibbonIcons.cs
+./Ribbon/SpamFilterRibbon.cs
+  SpamFilter.Core -> /home/user/outlook-classic-spam-filter/src/SpamFilter.Core/bin/Release/netstandard2.0/SpamFilter.Core.dll
+  SpamFilter.Storage -> /home/user/outlook-classic-spam-filter/src/SpamFilter.Storage/bin/Release/netstandard2.0/SpamFilter.Storage.dll
+  SpamFilter.UI -> /home/user/outlook-classic-spam-filter/src/SpamFilter.UI/bin/Release/net48/SpamFilter.UI.dll
+  OutlookCompileCheck -> /home/user/outlook-classic-spam-filter/tools/OutlookCompileCheck/bin/Release/net48/SpamFilter.Outlook.CompileCheck.dll
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:01.63

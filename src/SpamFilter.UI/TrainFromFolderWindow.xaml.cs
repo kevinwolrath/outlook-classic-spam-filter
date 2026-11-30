@@ -19,6 +19,8 @@ namespace SpamFilter.UI
             Resources.MergedDictionaries.Add(UiHelpers.LoadTheme());
             InitializeComponent();
             ExcludeBox.IsChecked = host.GetSettings().ExcludeSuspiciousFromLegitimateTraining;
+            // Closing the window stops a running training run after the current batch.
+            Closing += (s, e) => _cts?.Cancel();
             if (initialFolder != null) SetFolder(initialFolder);
         }
 
