@@ -64,27 +64,6 @@ namespace SpamFilter.Outlook.Ribbon
 
         public object GetImage(Office.IRibbonControl control) => RibbonIcons.For(control.Id);
 
-        public bool GetSelectionEnabled(Office.IRibbonControl control)
-        {
-            try
-            {
-                var explorer = _controller()?.Application.ActiveExplorer();
-                if (explorer == null) return true;
-                try
-                {
-                    return explorer.Selection.Count > 0;
-                }
-                finally
-                {
-                    ComRelease.Release(explorer);
-                }
-            }
-            catch (Exception)
-            {
-                return true;
-            }
-        }
-
         public void OnMarkSpam(Office.IRibbonControl control) => RunFeedback(control, TrainingLabel.Spam, null);
 
         public void OnNotSpam(Office.IRibbonControl control) => RunFeedback(control, TrainingLabel.Legitimate, null);

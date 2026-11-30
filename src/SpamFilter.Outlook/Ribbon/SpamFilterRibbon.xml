@@ -5,14 +5,14 @@
     <tabs>
       <tab idMso="TabMail">
         <group id="SpamFilterGroup" label="Spam Filter" getImage="GetImage" tag="Group">
-          <button id="SpamFilterMarkSpam" label="Mark as Spam" size="large" onAction="OnMarkSpam" getImage="GetImage" getEnabled="GetSelectionEnabled"
+          <button id="SpamFilterMarkSpam" label="Mark as Spam" size="large" onAction="OnMarkSpam" getImage="GetImage"
                   screentip="Mark as Spam" supertip="Learn from the selected messages as spam and move them to the account's quarantine folder." />
-          <button id="SpamFilterNotSpam" label="Not Spam" size="large" onAction="OnNotSpam" getImage="GetImage" getEnabled="GetSelectionEnabled"
+          <button id="SpamFilterNotSpam" label="Not Spam" size="large" onAction="OnNotSpam" getImage="GetImage"
                   screentip="Not Spam" supertip="Learn from the selected messages as legitimate and restore them from quarantine." />
           <separator id="SpamFilterSeparator1" />
-          <button id="SpamFilterBlockSender" label="Block Sender" onAction="OnBlockSender" getImage="GetImage" getEnabled="GetSelectionEnabled"
+          <button id="SpamFilterBlockSender" label="Block Sender" onAction="OnBlockSender" getImage="GetImage"
                   screentip="Block Sender" supertip="Always treat mail from the senders of the selected messages as spam." />
-          <button id="SpamFilterTrustSender" label="Trust Sender" onAction="OnTrustSender" getImage="GetImage" getEnabled="GetSelectionEnabled"
+          <button id="SpamFilterTrustSender" label="Trust Sender" onAction="OnTrustSender" getImage="GetImage"
                   screentip="Trust Sender" supertip="Never quarantine mail from the senders of the selected messages." />
           <button id="SpamFilterScanInbox" label="Scan Inbox" onAction="OnScanInbox" getImage="GetImage"
                   screentip="Scan Inbox" supertip="Classify every message in your IMAP inboxes that has not been checked yet." />

@@ -1,0 +1,66 @@
+name: windows-build
+
+# Windows evidence for what cannot run on Linux: net48 tests, the VSTO add-in build with signed manifests,
+# and the WiX MSI. Live Outlook tests need a workstation with Outlook (docs/INTEGRATION_TESTING.md).
+on:
+  push:
+    branches: [ main, 'claude/**' ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Environment
+        shell: pwsh
+        run: |
+          dotnet --info | Select-Object -First 20
+          & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -format text | Select-String 'displayName|installationVersion'
+          & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Workload.Office -property installationPath
+
+      - name: Unit and acceptance tests (net8.0 + net48)
+        shell: pwsh
+        run: dotnet test tests/SpamFilter.Tests/SpamFilter.Tests.csproj -c Release --logger trx --logger "console;verbosity=normal" --results-directory artifacts/test-results
+
+      - name: Outlook integration tests compile (live run needs Outlook)
+        shell: pwsh
+        run: dotnet test tests/SpamFilter.Outlook.IntegrationTests/SpamFilter.Outlook.IntegrationTests.csproj -c Release --logger trx --results-directory artifacts/integration-results
+
+      - name: Build and sign VSTO add-in, build MSI
+        shell: pwsh
+        run: ./build/build.ps1 -SkipTests -Version 1.0.0
+
+      - name: Inspect MSI tables
+        shell: pwsh
+        run: |
+          $msi = Get-ChildItem artifacts -Filter *.msi | Select-Object -First 1
+          $installer = New-Object -ComObject WindowsInstaller.Installer
+          $db = $installer.GetType().InvokeMember('OpenDatabase', 'InvokeMethod', $null, $installer, @($msi.FullName, 0))
+          foreach ($query in "SELECT ``Root``,``Key``,``Name``,``Value`` FROM ``Registry``", "SELECT ``Condition``,``Description`` FROM ``LaunchCondition``", "SELECT ``Property``,``Value`` FROM ``Property`` WHERE ``Property``='ALLUSERS' OR ``Property``='ProductVersion' OR ``Property``='UpgradeCode'") {
+            Write-Host "== $query"
+            $view = $db.GetType().InvokeMember('OpenView', 'InvokeMethod', $null, $db, @($query))
+            $view.GetType().InvokeMember('Execute', 'InvokeMethod', $null, $view, $null)
+            while ($record = $view.GetType().InvokeMember('Fetch', 'InvokeMethod', $null, $view, $null)) {
+              $count = $record.GetType().InvokeMember('FieldCount', 'GetProperty', $null, $record, $null)
+              $fields = 1..$count | ForEach-Object { $record.GetType().InvokeMember('StringData', 'GetProperty', $null, $record, @($_)) }
+              Write-Host ($fields -join ' | ')
+            }
+          }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spamfilter-windows
+          path: |
+            artifacts/**
+            src/SpamFilter.Outlook/bin/Release/SpamFilter.Outlook.vsto
