@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+artifacts/
+*.pfx
+*.snk
+!build/README-signing.txt
+packages/

@@ -1,0 +1,20 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=pass smtp.mailfrom=fabrikam-logistics.com;
+	dkim=pass header.d=fabrikam-logistics.com;
+	dmarc=pass header.from=fabrikam-logistics.com
+Received: from mail.fabrikam-logistics.com (mail.fabrikam-logistics.com [192.0.2.50])
+	by mx.corp-mail.example with ESMTPS id 35239550
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.fabrikam-logistics.com with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Linda Park <linda.park@fabrikam-logistics.com>
+To: Office Staff <staff@corp-mail.example>
+Subject: Question about delivery schedule
+Message-ID: <lp-1@fabrikam-logistics.com>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hello, could you confirm the delivery schedule for our order next week? We need the shipment before
+Thursday for our warehouse inventory. Thank you, Linda Park, Fabrikam Logistics

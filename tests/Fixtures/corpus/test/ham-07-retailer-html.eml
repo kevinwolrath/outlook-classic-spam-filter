@@ -1,0 +1,30 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=pass smtp.mailfrom=contoso-office.com;
+	dkim=pass header.d=contoso-office.com;
+	dmarc=pass header.from=contoso-office.com
+Received: from mail.contoso-office.com (mail.contoso-office.com [192.0.2.70])
+	by mx.corp-mail.example with ESMTPS id 31969003
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.contoso-office.com with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Contoso Office Supplies <orders@contoso-office.com>
+To: Office Staff <staff@corp-mail.example>
+Subject: Your order 99812 has shipped
+Message-ID: <ord-99812@contoso-office.com>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt-boundary-1"
+
+--alt-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Your order 99812 for printer paper and toner has shipped.
+--alt-boundary-1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><img src="https://www.contoso-office.com/img/logo.png" alt="Contoso">
+<p>Your order 99812 for printer paper and toner has shipped and will arrive on Tuesday.</p>
+<p>View your order: <a href="https://www.contoso-office.com/orders/99812">www.contoso-office.com/orders/99812</a></p></body></html>
+--alt-boundary-1--

@@ -1,0 +1,30 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=pass smtp.mailfrom=northwind-traders.com;
+	dkim=pass header.d=northwind-traders.com;
+	dmarc=pass header.from=northwind-traders.com
+Received: from mail.northwind-traders.com (mail.northwind-traders.com [192.0.2.30])
+	by mx.corp-mail.example with ESMTPS id 34764410
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.northwind-traders.com with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Northwind Accounts <accounts@northwind-traders.com>
+To: Office Staff <staff@corp-mail.example>
+Subject: Invoice 2026-1263 for November deliveries
+Message-ID: <inv-2026-1263@northwind-traders.com>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-boundary-1"
+
+--mixed-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Dear customer, please find attached invoice 2026-1263 for November deliveries according to purchase order
+PO-7802. Payment terms are 30 days net. Kind regards, Northwind Traders accounts team
+--mixed-boundary-1
+Content-Type: application/pdf; name="Invoice-2026-1263.pdf"
+Content-Disposition: attachment; filename="Invoice-2026-1263.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQgZml4dHVyZQ==
+--mixed-boundary-1--

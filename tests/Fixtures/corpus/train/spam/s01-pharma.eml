@@ -1,0 +1,21 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=softfail smtp.mailfrom=rx-discount-meds.top;
+	dkim=none;
+	dmarc=none header.from=rx-discount-meds.top
+Received: from smtp.rx-discount-meds.top (smtp.rx-discount-meds.top [203.0.113.71])
+	by mx.corp-mail.example with ESMTPS id 33845806
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by smtp.rx-discount-meds.top with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Pharmacy Direct <deals@rx-discount-meds.top>
+To: Office Staff <staff@corp-mail.example>
+Subject: Cheap meds online - no prescription needed
+Message-ID: <rx1@rx-discount-meds.top>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Buy cheap viagra and cialis online. No prescription needed. Discount pharmacy pills shipped
+overnight in discreet packaging. Generic meds at 80% off. Order now and save, best prices on pills,
+limited time offer. Click here to order your pills today.

@@ -1,0 +1,31 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=fail smtp.mailfrom=quick-invoices.example;
+	dkim=fail header.d=quick-invoices.example;
+	dmarc=fail header.from=quick-invoices.example
+Received: from mail.sender.example (mail.sender.example [203.0.113.91])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Accounts Payable <billing@quick-invoices.example>
+To: Office Staff <staff@corp-mail.example>
+Subject: RE: Overdue invoice payment
+Message-ID: <inv-8812@quick-invoices.example>
+Reply-To: payments@freemail.example
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-boundary-1"
+
+--mixed-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Please find the overdue invoice attached. Payment is required immediately to avoid legal action.
+Open the attached invoice document and confirm payment today.
+--mixed-boundary-1
+Content-Type: application/octet-stream; name="Invoice_88121.pdf.exe"
+Content-Disposition: attachment; filename="Invoice_88121.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVotbm90LWEtcmVhbC1leGVjdXRhYmxlLWZpeHR1cmU=
+--mixed-boundary-1--

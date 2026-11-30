@@ -1,0 +1,20 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=pass smtp.mailfrom=logistics-assoc.org;
+	dkim=pass header.d=logistics-assoc.org;
+	dmarc=pass header.from=logistics-assoc.org
+Received: from mail.logistics-assoc.org (mail.logistics-assoc.org [192.0.2.40])
+	by mx.corp-mail.example with ESMTPS id 32998473
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.logistics-assoc.org with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Logistics Association <events@logistics-assoc.org>
+To: Office Staff <staff@corp-mail.example>
+Subject: Your conference registration is confirmed
+Message-ID: <conf-3321@logistics-assoc.org>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Thank you for registering for the annual logistics conference. Your registration number is 3321. The
+conference program and venue details are available on the association website. We look forward to seeing you.

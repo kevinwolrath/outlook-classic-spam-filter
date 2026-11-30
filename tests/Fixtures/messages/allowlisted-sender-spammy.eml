@@ -1,0 +1,29 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=pass smtp.mailfrom=trusted-partner.com;
+	dkim=pass header.d=trusted-partner.com;
+	dmarc=pass header.from=trusted-partner.com
+Received: from mail.sender.example (mail.sender.example [198.51.100.201])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Partner Promotions <promo@trusted-partner.com>
+To: Office Staff <staff@corp-mail.example>
+Subject: LIMITED TIME OFFER!!! ACT NOW
+Message-ID: <promo-1@trusted-partner.com>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt-boundary-1"
+
+--alt-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Act now, limited time offer, click here, 100% free.
+--alt-boundary-1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><p>Act now! Limited time offer, 100% free trial. Click here:
+<a href="http://198.51.100.200/promo">https://www.trusted-partner.com/promo</a></p></body></html>
+--alt-boundary-1--

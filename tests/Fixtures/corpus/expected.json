@@ -1,0 +1,22 @@
+{
+  "description": "Frozen labelled corpus for REQ-03. 'rulesOnly' = verdict from an untrained engine (rule-based protection only). 'trained' = verdict after supervised training on corpus/train/**. Thresholds: defaults (Suspicious >= 50, Spam >= 85). Trusted authserv-id: mx.corp-mail.example.",
+  "trustedAuthServIds": [ "mx.corp-mail.example" ],
+  "messages": [
+    { "file": "test/spam-01-m365-phish.eml",        "label": "spam", "rulesOnly": "Spam",       "trained": "Spam",       "requiredReasons": [ "AUTH_DMARC_FAIL", "LINK_TEXT_MISMATCH", "URL_IP_HOST", "DISPLAY_NAME_BRAND_SPOOF" ], "forbiddenReasons": [ "AUTH_DMARC_PASS" ] },
+    { "file": "test/spam-02-invoice-exe.eml",       "label": "spam", "rulesOnly": "Spam",       "trained": "Spam",       "requiredReasons": [ "ATTACHMENT_EXECUTABLE", "ATTACHMENT_DOUBLE_EXTENSION", "REPLY_TO_MISMATCH", "FAKE_REPLY_SUBJECT" ], "forbiddenReasons": [] },
+    { "file": "test/spam-03-obfuscated.eml",        "label": "spam", "rulesOnly": "Spam",       "trained": "Spam",       "requiredReasons": [ "OBFUSCATION_ZERO_WIDTH", "OBFUSCATION_MIXED_SCRIPT", "HTML_HIDDEN_TEXT" ], "forbiddenReasons": [] },
+    { "file": "test/spam-04-lottery.eml",           "label": "spam", "rulesOnly": "Spam",       "trained": "Spam",       "requiredReasons": [ "SPAM_PHRASE", "SUBJECT_ALL_CAPS", "REPLY_TO_MISMATCH" ], "forbiddenReasons": [] },
+    { "file": "test/spam-05-seo.eml",               "label": "spam", "rulesOnly": "Legitimate", "trained": "Spam",       "requiredReasons": [ "AUTH_UNKNOWN" ], "forbiddenReasons": [ "AUTH_SPF_FAIL", "AUTH_DKIM_FAIL", "AUTH_DMARC_FAIL" ] },
+    { "file": "test/spam-06-crypto.eml",            "label": "spam", "rulesOnly": "Legitimate", "trained": "Spam",       "requiredReasons": [], "forbiddenReasons": [] },
+    { "file": "test/spam-07-parcel.eml",            "label": "spam", "rulesOnly": "Suspicious", "trained": "Spam",       "requiredReasons": [ "URL_SHORTENER", "MISSING_MESSAGE_ID" ], "forbiddenReasons": [] },
+    { "file": "test/spam-08-entity-html.eml",       "label": "spam", "rulesOnly": "Suspicious", "trained": "Spam",       "requiredReasons": [ "OBFUSCATION_HTML_ENTITIES", "LINK_TEXT_MISMATCH" ], "forbiddenReasons": [] },
+    { "file": "test/ham-01-meeting-reply.eml",      "label": "ham",  "rulesOnly": "Legitimate", "trained": "Legitimate", "requiredReasons": [ "AUTH_DMARC_PASS" ], "forbiddenReasons": [ "FAKE_REPLY_SUBJECT" ] },
+    { "file": "test/ham-02-supplier-invoice.eml",   "label": "ham",  "rulesOnly": "Legitimate", "trained": "Legitimate", "requiredReasons": [], "forbiddenReasons": [ "ATTACHMENT_EXECUTABLE" ] },
+    { "file": "test/ham-03-newsletter-esp.eml",     "label": "ham",  "rulesOnly": "Legitimate", "trained": "Legitimate", "requiredReasons": [], "forbiddenReasons": [ "LINK_TEXT_MISMATCH" ] },
+    { "file": "test/ham-04-no-auth-headers.eml",    "label": "ham",  "rulesOnly": "Legitimate", "trained": "Legitimate", "requiredReasons": [ "AUTH_UNKNOWN" ], "forbiddenReasons": [ "AUTH_SPF_FAIL", "AUTH_DKIM_FAIL", "AUTH_DMARC_FAIL" ] },
+    { "file": "test/ham-05-it-password.eml",        "label": "ham",  "rulesOnly": "Legitimate", "trained": "Legitimate", "requiredReasons": [], "forbiddenReasons": [ "LINK_TEXT_MISMATCH" ] },
+    { "file": "test/ham-06-forwarded-forged-fail.eml", "label": "ham", "rulesOnly": "Legitimate", "trained": "Legitimate", "requiredReasons": [ "AUTH_DMARC_PASS" ], "forbiddenReasons": [ "AUTH_SPF_FAIL", "AUTH_DKIM_FAIL", "AUTH_DMARC_FAIL" ] },
+    { "file": "test/ham-07-retailer-html.eml",      "label": "ham",  "rulesOnly": "Legitimate", "trained": "Legitimate", "requiredReasons": [], "forbiddenReasons": [ "LINK_TEXT_MISMATCH" ] },
+    { "file": "test/ham-08-zip-from-colleague.eml", "label": "ham",  "rulesOnly": "Legitimate", "trained": "Legitimate", "requiredReasons": [], "forbiddenReasons": [ "ATTACHMENT_EXECUTABLE" ] }
+  ]
+}

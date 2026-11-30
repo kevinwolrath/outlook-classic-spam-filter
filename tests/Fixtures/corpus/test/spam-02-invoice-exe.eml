@@ -1,0 +1,31 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=fail smtp.mailfrom=invoice-center-online.xyz;
+	dkim=fail header.d=invoice-center-online.xyz;
+	dmarc=fail header.from=invoice-center-online.xyz
+Received: from mail.sender.example (mail.sender.example [203.0.113.46])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Billing Department <billing@invoice-center-online.xyz>
+To: Office Staff <staff@corp-mail.example>
+Subject: RE: Unpaid invoice #55120
+Message-ID: <p2@invoice-center-online.xyz>
+Reply-To: billing.dept@freemail.example
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-boundary-1"
+
+--mixed-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+As discussed, the unpaid invoice is attached. Payment is required immediately to avoid legal action.
+Open the attached invoice and confirm payment today.
+--mixed-boundary-1
+Content-Type: application/octet-stream; name="Invoice_55120.pdf.exe"
+Content-Disposition: attachment; filename="Invoice_55120.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVotbm90LWEtcmVhbC1leGVjdXRhYmxlLWZpeHR1cmU=
+--mixed-boundary-1--

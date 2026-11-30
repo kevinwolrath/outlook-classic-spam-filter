@@ -1,0 +1,38 @@
+Received: from mail.sender.example (mail.sender.example [198.51.100.203])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Remote Content Test <sender@remote-content.example>
+To: Office Staff <staff@corp-mail.example>
+Subject: Remote content and attachments
+Message-ID: <rc-1@remote-content.example>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-boundary-1"
+
+--mixed-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+See https://remote-content.example/track?id=1 and http://203.0.113.200/payload for details.
+--mixed-boundary-1
+Content-Type: application/octet-stream; name="setup.exe"
+Content-Disposition: attachment; filename="setup.exe"
+Content-Transfer-Encoding: base64
+
+TVotZml4dHVyZQ==
+--mixed-boundary-1
+Content-Type: application/javascript; name="script.js"
+Content-Disposition: attachment; filename="script.js"
+Content-Transfer-Encoding: base64
+
+V1NjcmlwdC5FY2hvKCdmaXh0dXJlJyk=
+--mixed-boundary-1
+Content-Type: text/html; name="page.html"
+Content-Disposition: attachment; filename="page.html"
+Content-Transfer-Encoding: base64
+
+PGltZyBzcmM9J2h0dHA6Ly8yMDMuMC4xMTMuMjAxL2JlYWNvbi5naWYnPjxzY3JpcHQ+ZmV0Y2go
+J2h0dHA6Ly8yMDMuMC4xMTMuMjAyJyk8L3NjcmlwdD4=
+--mixed-boundary-1--

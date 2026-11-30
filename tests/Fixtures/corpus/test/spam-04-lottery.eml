@@ -1,0 +1,21 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=softfail smtp.mailfrom=global-prize-notify.xyz;
+	dkim=none;
+	dmarc=none header.from=global-prize-notify.xyz
+Received: from mail.sender.example (mail.sender.example [203.0.113.48])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Global Prize Committee <winners@global-prize-notify.xyz>
+To: Office Staff <staff@corp-mail.example>
+Subject: YOU HAVE WON 850,000 USD!!!
+Message-ID: <p4@global-prize-notify.xyz>
+Reply-To: prize.claims@freemail.example
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Congratulations! You have won 850,000 USD in the international lottery draw. To claim your prize send your
+full name, address and bank details to our claims agent. This prize must be claimed within 7 days.

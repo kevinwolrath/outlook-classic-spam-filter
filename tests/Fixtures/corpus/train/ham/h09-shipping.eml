@@ -1,0 +1,20 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=pass smtp.mailfrom=contoso-freight.com;
+	dkim=pass header.d=contoso-freight.com;
+	dmarc=pass header.from=contoso-freight.com
+Received: from mail.contoso-freight.com (mail.contoso-freight.com [192.0.2.60])
+	by mx.corp-mail.example with ESMTPS id 32958878
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.contoso-freight.com with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Contoso Shipping <shipping@contoso-freight.com>
+To: Office Staff <staff@corp-mail.example>
+Subject: Shipment 44817 dispatched
+Message-ID: <sh-44817@contoso-freight.com>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Your shipment 44817 for order PO-7731 has been dispatched and is scheduled for delivery on Tuesday.
+Tracking reference: CF44817. Contoso Freight customer service

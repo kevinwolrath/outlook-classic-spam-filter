@@ -1,0 +1,20 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=pass smtp.mailfrom=corp-mail.example;
+	dkim=pass header.d=corp-mail.example;
+	dmarc=pass header.from=corp-mail.example
+Received: from mail.corp-mail.example (mail.corp-mail.example [192.0.2.10])
+	by mx.corp-mail.example with ESMTPS id 31105832
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.corp-mail.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: HR Team <hr@corp-mail.example>
+To: Office Staff <staff@corp-mail.example>
+Subject: Updated holiday policy for 2027
+Message-ID: <hr-2027@corp-mail.example>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Dear colleagues, the updated holiday policy for 2027 is now available on the intranet. Please review the
+changes to holiday requests and the approval schedule with your team manager. HR Team

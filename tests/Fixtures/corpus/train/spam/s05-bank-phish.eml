@@ -1,0 +1,30 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=fail smtp.mailfrom=secure-banking-alerts.top;
+	dkim=fail header.d=secure-banking-alerts.top;
+	dmarc=fail header.from=secure-banking-alerts.top
+Received: from mail.sender.example (mail.sender.example [203.0.113.92])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Secure Banking <alerts@secure-banking-alerts.top>
+To: Office Staff <staff@corp-mail.example>
+Subject: Your account has been suspended
+Message-ID: <sb-1@secure-banking-alerts.top>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt-boundary-1"
+
+--alt-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Unusual sign-in activity detected. Your account has been suspended. Verify your account to restore access.
+--alt-boundary-1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><p>Unusual sign-in activity was detected on your online banking.</p>
+<p>Your account has been suspended. Please <a href="http://198.51.100.99/bank/login.php">https://www.examplebank.com/login</a> to verify your account
+and confirm your password within 24 hours or your account will be closed.</p></body></html>
+--alt-boundary-1--

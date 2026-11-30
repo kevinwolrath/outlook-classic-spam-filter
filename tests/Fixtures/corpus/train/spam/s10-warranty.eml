@@ -1,0 +1,16 @@
+Received: from mail.sender.example (mail.sender.example [203.0.113.97])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Vehicle Services Dept <notice@auto-warranty-renew.xyz>
+To: Office Staff <staff@corp-mail.example>
+Subject: FINAL NOTICE: Your vehicle warranty expires
+Message-ID: <vw-1@auto-warranty-renew.xyz>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+FINAL NOTICE. Your vehicle warranty is about to expire. Extended car warranty coverage, renew now
+to avoid expensive repairs. Act now, limited time, call our warranty department today.

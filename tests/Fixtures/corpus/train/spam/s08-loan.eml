@@ -1,0 +1,20 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=softfail smtp.mailfrom=instant-loan-approval.top;
+	dkim=none;
+	dmarc=none header.from=instant-loan-approval.top
+Received: from mail.sender.example (mail.sender.example [203.0.113.95])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Fast Loans <approve@instant-loan-approval.top>
+To: Office Staff <staff@corp-mail.example>
+Subject: PRE-APPROVED: Instant loan up to 50,000
+Message-ID: <loan-1@instant-loan-approval.top>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+You are pre-approved for an instant personal loan up to 50,000. No credit check, bad credit OK,
+guaranteed approval, cash deposited today. Low interest, act now, limited time loan offer. Apply now.

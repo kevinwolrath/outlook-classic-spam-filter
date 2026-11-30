@@ -1,0 +1,31 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=pass smtp.mailfrom=logistics-assoc.org;
+	dkim=pass header.d=logistics-assoc.org;
+	dmarc=pass header.from=logistics-assoc.org
+Received: from mail.logistics-assoc.org (mail.logistics-assoc.org [192.0.2.40])
+	by mx.corp-mail.example with ESMTPS id 32998473
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.logistics-assoc.org with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Logistics Association <news@logistics-assoc.org>
+To: Office Staff <staff@corp-mail.example>
+Subject: Logistics Association newsletter - November
+Message-ID: <nl-11@logistics-assoc.org>
+List-Unsubscribe: <mailto:unsubscribe@logistics-assoc.org>
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt-boundary-1"
+
+--alt-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+November newsletter: member events, regulation updates and the annual conference.
+--alt-boundary-1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><h2>November newsletter</h2><p>Member events, regulation updates and our annual conference program.</p>
+<p><a href="https://www.logistics-assoc.org/events">www.logistics-assoc.org/events</a></p>
+<p><a href="https://www.logistics-assoc.org/unsubscribe">Unsubscribe</a></p></body></html>
+--alt-boundary-1--

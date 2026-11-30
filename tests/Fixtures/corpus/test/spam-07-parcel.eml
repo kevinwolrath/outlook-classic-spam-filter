@@ -1,0 +1,28 @@
+Authentication-Results: mx.corp-mail.example;
+	spf=softfail smtp.mailfrom=parcel-redelivery.click;
+	dkim=none;
+	dmarc=none header.from=parcel-redelivery.click
+Received: from mail.sender.example (mail.sender.example [203.0.113.51])
+	by mx.corp-mail.example with ESMTPS id 29054811
+	for <staff@corp-mail.example>; Mon, 16 Nov 2026 09:14:02 +0000
+Received: from internal.sender.example (unknown [10.0.0.5])
+	by mail.sender.example with SMTP; Mon, 16 Nov 2026 09:14:02 +0000
+From: Delivery Notice <notice@parcel-redelivery.click>
+To: Office Staff <staff@corp-mail.example>
+Subject: Your parcel is on hold - confirm your address
+Date: Mon, 16 Nov 2026 09:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt-boundary-1"
+
+--alt-boundary-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Your parcel is on hold. Confirm your address and pay the redelivery fee.
+--alt-boundary-1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><p>Your parcel could not be delivered and is on hold.</p>
+<p>Confirm your address and pay the redelivery fee: <a href="https://bit.ly/3hParcelHold">track your parcel</a></p></body></html>
+--alt-boundary-1--
