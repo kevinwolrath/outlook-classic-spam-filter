@@ -48,19 +48,19 @@ namespace SpamFilter.Core.Training
 
     public sealed class BulkTrainingSummary
     {
-        public int Processed { get; internal set; }
+        public int Processed { get; set; }
 
-        public int Trained { get; internal set; }
+        public int Trained { get; set; }
 
-        public int Corrected { get; internal set; }
+        public int Corrected { get; set; }
 
-        public int AlreadyTrained { get; internal set; }
+        public int AlreadyTrained { get; set; }
 
-        public int ExcludedForReview { get; internal set; }
+        public int ExcludedForReview { get; set; }
 
-        public int Failed { get; internal set; }
+        public int Failed { get; set; }
 
-        public bool Cancelled { get; internal set; }
+        public bool Cancelled { get; set; }
 
         public List<string> ExcludedMessageKeys { get; } = new List<string>();
 

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Spam Filter for Outlook - per-user installer.
+  * Installs into %LOCALAPPDATA%\Programs\Spam Filter for Outlook (no administrator rights needed).
+  * Registers the VSTO add-in under HKCU\Software\Microsoft\Office\Outlook\Addins. HKCU is not subject to registry
+    redirection, so the same registration is used by 32-bit and 64-bit Outlook (MSI and Click-to-Run / Microsoft 365).
+  * Trusts exactly this add-in through a per-user VSTO inclusion-list entry bound to the manifest signing key. No Office
+    or Windows security settings are changed.
+  * User data (%LOCALAPPDATA%\SpamFilter) is not part of the package: upgrades and uninstalls never touch it.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <?include $(sys.SOURCEFILEDIR)Generated\Signing.wxi ?>
+  <?ifndef ManifestPublicKey ?>
+  <?error ManifestPublicKey is not defined. Build with build\build.ps1 so the signing key is known. ?>
+  <?endif?>
+
+  <Package Name="Spam Filter for Outlook"
+           Manufacturer="SpamFilter for Outlook"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="5E0B7C1A-8D44-4F7E-9B1D-2C6A3F8E9D10"
+           Scope="perUser"
+           Compressed="yes"
+           Language="1033">
+
+    <SummaryInformation Description="Adaptive local spam filter for IMAP accounts in classic Outlook" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Spam Filter for Outlook is already installed." Schedule="afterInstallInitialize" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- .NET Framework 4.8 -->
+    <Property Id="NETFX4RELEASE">
+      <RegistrySearch Id="NetFx4ReleaseSearch" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release" Type="raw" />
+    </Property>
+    <PropertyRef Id="WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED" />
+
+    <!-- Visual Studio 2010 Tools for Office runtime (standalone redistributable or the copy installed with Office). -->
+    <Property Id="VSTORUNTIME64">
+      <RegistrySearch Id="VstoRuntime64Search" Root="HKLM" Key="SOFTWARE\Microsoft\VSTO Runtime Setup\v4R" Name="Version" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="VSTORUNTIME32">
+      <RegistrySearch Id="VstoRuntime32Search" Root="HKLM" Key="SOFTWARE\Microsoft\VSTO Runtime Setup\v4R" Name="Version" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="VSTOOFFICE64">
+      <RegistrySearch Id="VstoOffice64Search" Root="HKLM" Key="SOFTWARE\Microsoft\VSTO Runtime Setup\v4" Name="Install" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="VSTOOFFICE32">
+      <RegistrySearch Id="VstoOffice32Search" Root="HKLM" Key="SOFTWARE\Microsoft\VSTO Runtime Setup\v4" Name="Install" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="VSTOC2R">
+      <RegistrySearch Id="VstoClickToRunSearch" Root="HKLM" Key="SOFTWARE\Microsoft\Office\ClickToRun\REGISTRY\MACHINE\Software\Microsoft\VSTO Runtime Setup\v4" Name="Install" Type="raw" Bitness="always64" />
+    </Property>
+
+    <!-- Classic Outlook detection and architecture (informational: the HKCU registration serves both bitnesses). -->
+    <Property Id="OUTLOOKEXE64">
+      <RegistrySearch Id="OutlookPath64Search" Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\OUTLOOK.EXE" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="OUTLOOKEXE32">
+      <RegistrySearch Id="OutlookPath32Search" Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\OUTLOOK.EXE" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="OUTLOOKBITNESS64">
+      <RegistrySearch Id="OutlookBitness64Search" Root="HKLM" Key="SOFTWARE\Microsoft\Office\16.0\Outlook" Name="Bitness" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="OUTLOOKBITNESS32">
+      <RegistrySearch Id="OutlookBitness32Search" Root="HKLM" Key="SOFTWARE\Microsoft\Office\16.0\Outlook" Name="Bitness" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="OFFICEC2RPLATFORM">
+      <RegistrySearch Id="ClickToRunPlatformSearch" Root="HKLM" Key="SOFTWARE\Microsoft\Office\ClickToRun\Configuration" Name="Platform" Type="raw" Bitness="always64" />
+    </Property>
+
+    <SetProperty Id="OUTLOOKPLATFORM" Value="[OFFICEC2RPLATFORM]" After="AppSearch" Condition="OFFICEC2RPLATFORM" Sequence="both" />
+    <SetProperty Id="OUTLOOKPLATFORM" Value="[OUTLOOKBITNESS64]" After="AppSearch" Condition="NOT OUTLOOKPLATFORM AND OUTLOOKBITNESS64" Sequence="both" />
+    <SetProperty Id="OUTLOOKPLATFORM" Value="[OUTLOOKBITNESS32]" After="AppSearch" Condition="NOT OUTLOOKPLATFORM AND OUTLOOKBITNESS32" Sequence="both" />
+
+    <Launch Condition="Installed OR WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED" Message="Spam Filter for Outlook requires the .NET Framework 4.8 or later. Install it from Windows Update or https://dotnet.microsoft.com/download/dotnet-framework/net48 and run this installer again." />
+    <Launch Condition="Installed OR VSTORUNTIME64 OR VSTORUNTIME32 OR VSTOOFFICE64 OR VSTOOFFICE32 OR VSTOC2R" Message="Spam Filter for Outlook requires the Visual Studio 2010 Tools for Office Runtime. Install it from https://aka.ms/VSTORuntimeDownload and run this installer again." />
+    <Launch Condition="Installed OR OUTLOOKEXE64 OR OUTLOOKEXE32" Message="Classic Microsoft Outlook (Outlook 2016, 2019, 2021, 2024 or Microsoft 365) was not found. The new Outlook for Windows does not support this add-in." />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Spam Filter for Outlook" />
+      </Directory>
+    </StandardDirectory>
+
+    <ComponentGroup Id="AddInFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.AddInDir)\**">
+        <Exclude Files="$(var.AddInDir)\**\*.pdb" />
+        <Exclude Files="$(var.AddInDir)\**\*.xml" />
+      </Files>
+    </ComponentGroup>
+
+    <ComponentGroup Id="Registration" Directory="INSTALLFOLDER">
+      <Component Id="OutlookAddInRegistration" Guid="1D4B8F3E-6A2C-4E9B-8F71-0C5D3A2B1E64">
+        <RegistryKey Root="HKCU" Key="Software\Microsoft\Office\Outlook\Addins\SpamFilter.Outlook">
+          <RegistryValue Name="Description" Type="string" Value="Adaptive local spam filter for IMAP accounts" />
+          <RegistryValue Name="FriendlyName" Type="string" Value="Spam Filter" />
+          <RegistryValue Name="LoadBehavior" Type="integer" Value="3" />
+          <RegistryValue Name="Manifest" Type="string" Value="file:///[INSTALLFOLDER]SpamFilter.Outlook.vsto|vstolocal" KeyPath="yes" />
+        </RegistryKey>
+      </Component>
+      <Component Id="VstoInclusionList" Guid="8A2E5C71-3F9D-4B06-A1E4-7D2C9B5F0A33">
+        <RegistryKey Root="HKCU" Key="Software\Microsoft\VSTO\Security\Inclusion\{4C7E2A9B-1D3F-4E58-9A6B-0F8C2D7E5B19}">
+          <RegistryValue Name="Url" Type="string" Value="file:///[INSTALLFOLDER]SpamFilter.Outlook.vsto" KeyPath="yes" />
+          <RegistryValue Name="PublicKey" Type="string" Value="$(var.ManifestPublicKey)" />
+        </RegistryKey>
+      </Component>
+      <Component Id="InstallInfo" Guid="C3F1A8D2-5B7E-4A90-8E6D-2B4C1F9A7E58">
+        <RegistryKey Root="HKCU" Key="Software\SpamFilterForOutlook">
+          <RegistryValue Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+          <RegistryValue Name="Version" Type="string" Value="$(var.ProductVersion)" />
+          <RegistryValue Name="OutlookPlatform" Type="string" Value="[OUTLOOKPLATFORM]" />
+        </RegistryKey>
+        <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+        <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="Main" Title="Spam Filter for Outlook" Level="1">
+      <ComponentGroupRef Id="AddInFiles" />
+      <ComponentGroupRef Id="Registration" />
+    </Feature>
+
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <ui:WixUI Id="WixUI_Minimal" />
+  </Package>
+</Wix>

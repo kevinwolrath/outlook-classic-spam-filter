@@ -1,0 +1,13 @@
+{
+  "solution": {
+    "path": "SpamFilter.sln",
+    "projects": [
+      "src\\SpamFilter.Core\\SpamFilter.Core.csproj",
+      "src\\SpamFilter.Storage\\SpamFilter.Storage.csproj",
+      "src\\SpamFilter.UI\\SpamFilter.UI.csproj",
+      "tests\\SpamFilter.Tests\\SpamFilter.Tests.csproj",
+      "tests\\SpamFilter.Outlook.IntegrationTests\\SpamFilter.Outlook.IntegrationTests.csproj",
+      "tools\\OutlookCompileCheck\\OutlookCompileCheck.csproj"
+    ]
+  }
+}

@@ -8,3 +8,5 @@ artifacts/
 *.snk
 !build/README-signing.txt
 packages/
+src/SpamFilter.Installer/Generated/Signing.wxi
+build/signing/

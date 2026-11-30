@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Compile-only verification of the Outlook integration code on machines without Visual Studio's Office tools
+    (for example Linux CI). It compiles every source file of src/SpamFilter.Outlook except the VSTO host item
+    (ThisAddIn*.cs), against the Outlook and Office primary interop assemblies from NuGet.
+    This project produces nothing that is shipped and is NOT evidence that the add-in runs in Outlook.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>SpamFilter.Outlook.CompileCheck</AssemblyName>
+    <RootNamespace>SpamFilter.Outlook</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CS1762</NoWarn>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\SpamFilter.Outlook\**\*.cs" Exclude="..\..\src\SpamFilter.Outlook\ThisAddIn*.cs;..\..\src\SpamFilter.Outlook\obj\**;..\..\src\SpamFilter.Outlook\bin\**" />
+    <EmbeddedResource Include="..\..\src\SpamFilter.Outlook\Ribbon\SpamFilterRibbon.xml" LogicalName="SpamFilter.Outlook.Ribbon.SpamFilterRibbon.xml" />
+    <EmbeddedResource Include="..\..\src\SpamFilter.Outlook\Ribbon\SpamFilterInspectorRibbon.xml" LogicalName="SpamFilter.Outlook.Ribbon.SpamFilterInspectorRibbon.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Office.Interop.Outlook" Version="15.0.4797.1004" />
+    <!-- office.dll (Microsoft.Office.Core) primary interop assembly; on Windows build machines it comes from the Office PIA install. -->
+    <PackageReference Include="MicrosoftOfficeCore" Version="15.0.0" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SpamFilter.Core\SpamFilter.Core.csproj" />
+    <ProjectReference Include="..\..\src\SpamFilter.Storage\SpamFilter.Storage.csproj" />
+    <ProjectReference Include="..\..\src\SpamFilter.UI\SpamFilter.UI.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Native WPF management windows (settings, quarantine, statistics, bulk training). Hosted by the Outlook add-in;
+       no dependency on Outlook types: the add-in supplies an ISpamFilterHost implementation. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>SpamFilter.UI</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SpamFilter.Core\SpamFilter.Core.csproj" />
+    <ProjectReference Include="..\SpamFilter.Storage\SpamFilter.Storage.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+</Project>

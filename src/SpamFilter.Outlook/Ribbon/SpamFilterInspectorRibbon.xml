@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ribbon for an opened e-mail (read inspector). -->
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab idMso="TabReadMessage">
+        <group id="SpamFilterReadGroup" label="Spam Filter">
+          <button id="SpamFilterReadMarkSpam" label="Mark as Spam" size="large" onAction="OnMarkSpam" getImage="GetImage" />
+          <button id="SpamFilterReadNotSpam" label="Not Spam" size="large" onAction="OnNotSpam" getImage="GetImage" />
+          <button id="SpamFilterReadBlockSender" label="Block Sender" onAction="OnBlockSender" getImage="GetImage" />
+          <button id="SpamFilterReadTrustSender" label="Trust Sender" onAction="OnTrustSender" getImage="GetImage" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

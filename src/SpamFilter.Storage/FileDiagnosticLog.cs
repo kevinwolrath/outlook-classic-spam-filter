@@ -61,7 +61,7 @@ namespace SpamFilter.Storage
             }
         }
 
-        internal static string Sanitize(string value)
+        public static string Sanitize(string value)
         {
             if (string.IsNullOrEmpty(value)) return string.Empty;
             var cleaned = System.Text.RegularExpressions.Regex.Replace(value, @"[^\s@<>""]+@[^\s@<>""]+", "<address>");

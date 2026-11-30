@@ -1,0 +1,20 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!--
+    Per-user MSI for the Outlook add-in. Built on Windows by build\build.ps1, which first builds and signs the VSTO
+    add-in and writes Generated\Signing.wxi (public key of the manifest signing certificate for the VSTO inclusion list).
+      dotnet build src\SpamFilter.Installer -c Release -p:AddInDir=<add-in output folder> -p:ProductVersion=1.0.0
+  -->
+  <PropertyGroup>
+    <OutputName>SpamFilterForOutlook</OutputName>
+    <OutputType>Package</OutputType>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">1.0.0</ProductVersion>
+    <AddInDir Condition="'$(AddInDir)' == ''">$(MSBuildThisFileDirectory)..\SpamFilter.Outlook\bin\$(Configuration)</AddInDir>
+    <DefineConstants>ProductVersion=$(ProductVersion);AddInDir=$(AddInDir)</DefineConstants>
+    <!-- Per-user packages install into the user profile; these ICEs target per-machine layouts. -->
+    <SuppressIces>ICE38;ICE64;ICE91</SuppressIces>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Netfx.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>
