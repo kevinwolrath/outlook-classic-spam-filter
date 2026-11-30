@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Outlook-independent classification engine, training and message lifecycle logic.
+       No package dependencies; no networking, process or reflection-loading APIs (enforced by REQ-10/20 tests). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>SpamFilter.Core</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SpamFilter.Tests" />
+  </ItemGroup>
+</Project>
