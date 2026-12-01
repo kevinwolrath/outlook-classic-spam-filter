@@ -36,6 +36,18 @@ jobs:
         shell: pwsh
         run: dotnet test tests/SpamFilter.Outlook.IntegrationTests/SpamFilter.Outlook.IntegrationTests.csproj -c Release --logger trx --results-directory artifacts/integration-results
 
+      # The Office workload's build tasks load Microsoft.VisualStudio.Tools.Applications.Hosting from the VSTO runtime,
+      # which hosted runners do not have (end-user machines get it with Office).
+      - name: Install VSTO runtime
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'vstor_redist.exe'
+          Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/?LinkId=158917' -OutFile $installer
+          Get-AuthenticodeSignature $installer | Format-List Status, SignerCertificate
+          $p = Start-Process $installer -ArgumentList '/q', '/norestart' -Wait -PassThru
+          Write-Host "vstor_redist exit code: $($p.ExitCode)"
+          Get-ChildItem "$env:WINDIR\Microsoft.NET\assembly" -Recurse -Filter 'Microsoft.VisualStudio.Tools.Applications.Hosting.dll' | Select-Object -ExpandProperty FullName
+
       - name: Build and sign VSTO add-in, build MSI
         shell: pwsh
         run: ./build/build.ps1 -SkipTests -Version 1.0.0
