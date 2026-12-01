@@ -191,12 +191,14 @@ namespace SpamFilter.Tests.Unit
             var log = new FileDiagnosticLog(dir.Path, () => level);
             log.Write(DiagnosticLevel.Info, "Event", "sender alice@example.com subject\nsecond line");
             log.Write(DiagnosticLevel.Debug, "Hidden", "should not appear");
-            var text = File.ReadAllText(Directory.GetFiles(dir.Path).Single());
+            var text = File.ReadAllText(Directory.GetFiles(dir.Path, "spamfilter-*.log").Single());
             Assert.DoesNotContain("alice@example.com", text);
             Assert.Contains("<address>", text);
             Assert.DoesNotContain("Hidden", text);
             Assert.Single(text.Trim().Split('\n'));
-            new FileDiagnosticLog(Path.Combine(dir.Path, "\0invalid"), () => DiagnosticLevel.Debug).Write(DiagnosticLevel.Error, "x", "y");
+            // A log directory that cannot be created (it lies under a regular file) must not throw.
+            File.WriteAllText(dir.File("not-a-directory"), "x");
+            new FileDiagnosticLog(Path.Combine(dir.File("not-a-directory"), "logs"), () => DiagnosticLevel.Debug).Write(DiagnosticLevel.Error, "x", "y");
         }
     }
 }
