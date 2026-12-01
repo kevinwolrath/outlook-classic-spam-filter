@@ -5,7 +5,12 @@
     <RootNamespace>SpamFilter.Storage</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <!-- Core package without the automatic "bundle" initialisation: SqliteBootstrap registers the provider itself so the
+         native library is found even when the host shadow-copies assemblies (test runners, some Office configurations). -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.11" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.6" />
+    <PackageReference Include="SQLitePCLRaw.provider.dynamic_cdecl" Version="2.1.6" />
+    <PackageReference Include="SQLitePCLRaw.provider.e_sqlite3" Version="2.1.6" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SpamFilter.Core\SpamFilter.Core.csproj" />

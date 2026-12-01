@@ -36,7 +36,7 @@ namespace SpamFilter.Storage
         public static SpamFilterDatabase Open(string path)
         {
             if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("A database path is required.", nameof(path));
-            NativeSqliteLoader.EnsureLoaded();
+            SqliteBootstrap.Initialize();
             var directory = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(path));
             if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
             var db = new SpamFilterDatabase(path);

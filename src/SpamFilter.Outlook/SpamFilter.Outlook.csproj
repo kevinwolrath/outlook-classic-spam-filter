@@ -113,8 +113,11 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Ensures the SQLite managed and native (win-x86/win-x64/win-arm64) libraries are copied next to the add-in. -->
-    <PackageReference Include="Microsoft.Data.Sqlite">
+    <PackageReference Include="Microsoft.Data.Sqlite.Core">
       <Version>8.0.11</Version>
+    </PackageReference>
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3">
+      <Version>2.1.6</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
