@@ -52,22 +52,20 @@ jobs:
         shell: pwsh
         run: ./build/build.ps1 -SkipTests -Version 1.0.0
 
-      - name: Inspect MSI tables
+      - name: Inspect built MSI (decompiled registry, launch conditions, upgrade)
         shell: pwsh
         run: |
-          $msi = Get-ChildItem artifacts -Filter *.msi | Select-Object -First 1
-          $installer = New-Object -ComObject WindowsInstaller.Installer
-          $db = $installer.GetType().InvokeMember('OpenDatabase', 'InvokeMethod', $null, $installer, @($msi.FullName, 0))
-          foreach ($query in "SELECT ``Root``,``Key``,``Name``,``Value`` FROM ``Registry``", "SELECT ``Condition``,``Description`` FROM ``LaunchCondition``", "SELECT ``Property``,``Value`` FROM ``Property`` WHERE ``Property``='ALLUSERS' OR ``Property``='ProductVersion' OR ``Property``='UpgradeCode'") {
-            Write-Host "== $query"
-            $view = $db.GetType().InvokeMember('OpenView', 'InvokeMethod', $null, $db, @($query))
-            $view.GetType().InvokeMember('Execute', 'InvokeMethod', $null, $view, $null)
-            while ($record = $view.GetType().InvokeMember('Fetch', 'InvokeMethod', $null, $view, $null)) {
-              $count = $record.GetType().InvokeMember('FieldCount', 'GetProperty', $null, $record, $null)
-              $fields = 1..$count | ForEach-Object { $record.GetType().InvokeMember('StringData', 'GetProperty', $null, $record, @($_)) }
-              Write-Host ($fields -join ' | ')
-            }
-          }
+          $msi = (Get-ChildItem artifacts -Filter *.msi | Select-Object -First 1).FullName
+          $wix = Get-ChildItem "$env:USERPROFILE\.nuget\packages\wixtoolset.sdk" -Recurse -Filter wix.dll | Select-Object -First 1
+          dotnet $wix.FullName msi decompile $msi -o artifacts\decompiled.wxs
+          if ($LASTEXITCODE -ne 0) { throw "decompile failed" }
+          [xml] $doc = Get-Content artifacts\decompiled.wxs
+          $ns = @{ w = 'http://wixtoolset.org/schemas/v4/wxs' }
+          Write-Host '== Package'; Select-Xml -Xml $doc -XPath '//w:Package' -Namespace $ns | ForEach-Object { $_.Node | Select-Object Name, Version, Scope, UpgradeCode | Format-List | Out-String | Write-Host }
+          Write-Host '== Registry writes'; Select-Xml -Xml $doc -XPath '//w:RegistryValue' -Namespace $ns | ForEach-Object { $n = $_.Node; Write-Host "$($n.Root) $($n.Key) [$($n.Name)] = $($n.Value)" }
+          Write-Host '== Launch conditions'; Select-Xml -Xml $doc -XPath '//w:Launch' -Namespace $ns | ForEach-Object { Write-Host $_.Node.Condition }
+          Write-Host '== Upgrade'; Select-Xml -Xml $doc -XPath '//w:Upgrade|//w:MajorUpgrade' -Namespace $ns | ForEach-Object { Write-Host $_.Node.OuterXml }
+          Write-Host '== Files'; (Select-Xml -Xml $doc -XPath '//w:File' -Namespace $ns).Count
 
       - uses: actions/upload-artifact@v4
         if: always()
