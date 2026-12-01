@@ -70,9 +70,10 @@
       <RegistrySearch Id="ClickToRunPlatformSearch" Root="HKLM" Key="SOFTWARE\Microsoft\Office\ClickToRun\Configuration" Name="Platform" Type="raw" Bitness="always64" />
     </Property>
 
-    <SetProperty Id="OUTLOOKPLATFORM" Value="[OFFICEC2RPLATFORM]" After="AppSearch" Condition="OFFICEC2RPLATFORM" Sequence="both" />
-    <SetProperty Id="OUTLOOKPLATFORM" Value="[OUTLOOKBITNESS64]" After="AppSearch" Condition="NOT OUTLOOKPLATFORM AND OUTLOOKBITNESS64" Sequence="both" />
-    <SetProperty Id="OUTLOOKPLATFORM" Value="[OUTLOOKBITNESS32]" After="AppSearch" Condition="NOT OUTLOOKPLATFORM AND OUTLOOKBITNESS32" Sequence="both" />
+    <!-- Informational platform value: Click-to-Run configuration first, then MSI Office bitness (64-bit, then 32-bit). -->
+    <SetProperty Id="OUTLOOKPLATFORM" Action="SetOutlookPlatformC2R" Value="[OFFICEC2RPLATFORM]" After="AppSearch" Condition="OFFICEC2RPLATFORM" Sequence="both" />
+    <SetProperty Id="OUTLOOKPLATFORM" Action="SetOutlookPlatformMsi64" Value="[OUTLOOKBITNESS64]" After="SetOutlookPlatformC2R" Condition="NOT OUTLOOKPLATFORM AND OUTLOOKBITNESS64" Sequence="both" />
+    <SetProperty Id="OUTLOOKPLATFORM" Action="SetOutlookPlatformMsi32" Value="[OUTLOOKBITNESS32]" After="SetOutlookPlatformMsi64" Condition="NOT OUTLOOKPLATFORM AND OUTLOOKBITNESS32" Sequence="both" />
 
     <Launch Condition="Installed OR WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED" Message="Spam Filter for Outlook requires the .NET Framework 4.8 or later. Install it from Windows Update or https://dotnet.microsoft.com/download/dotnet-framework/net48 and run this installer again." />
     <Launch Condition="Installed OR VSTORUNTIME64 OR VSTORUNTIME32 OR VSTOOFFICE64 OR VSTOOFFICE32 OR VSTOC2R" Message="Spam Filter for Outlook requires the Visual Studio 2010 Tools for Office Runtime. Install it from https://aka.ms/VSTORuntimeDownload and run this installer again." />
