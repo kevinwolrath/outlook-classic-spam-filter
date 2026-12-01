@@ -1,8 +1,8 @@
 # Verification status and evidence
 
-Captured on 2026-11-30 in a Linux container (Ubuntu 24.04, .NET SDK 10.0.404, .NET runtime 8.0.34). No Windows
-machine and no Outlook installation were available, so nothing below claims that the add-in has been loaded by Outlook
-or that the MSI has been installed.
+Captured on 2026-11-30/12-01 in a Linux container (Ubuntu 24.04, .NET SDK 10.0.404) and on GitHub-hosted Windows
+runners (Windows Server 2025, Visual Studio Enterprise 2026 with the Office workload). No machine with Outlook was
+available, so nothing below claims that the add-in has been loaded by Outlook or that the MSI has been installed.
 
 ## Executed here
 
@@ -17,18 +17,34 @@ or that the MSI has been installed.
 | Commit → file → requirement map | `implementation-map.md` | generated from git |
 | Toolchain | `environment.txt` | |
 
-## Not executed (requires Windows)
+## Executed on Windows (GitHub Actions, run 46562303730)
+
+Log: `windows-ci-run-46562303730.log`; MSI and decompiled package are attached to the run as artifact `spamfilter-windows`.
+
+| Evidence | Result |
+|---|---|
+| Acceptance + unit tests, net8.0 | **156 passed, 0 failed** |
+| Acceptance + unit tests, net48 (.NET Framework, as hosted by Outlook) | **155 passed, 0 failed** (REQ-10's runtime network listener is .NET 8 only) |
+| Outlook integration tests | build; **8 skipped** (no Outlook on the runner — not counted as passed) |
+| VSTO add-in build with signed `.vsto` / `.dll.manifest` (MSBuild, VS 2026) | succeeded; build script verified add-in, manifests, all assemblies and x86/x64 native SQLite |
+| WiX 5 MSI build | succeeded (`SpamFilterForOutlook-1.0.0.msi`); validation warnings ICE80 (intentional 64-bit registry searches from a 32-bit package) and ICE60 (no language on DLL file entries) |
+| Decompiled MSI | perUser scope; HKCU-only registry writes (add-in registration LoadBehavior=3 + vstolocal manifest, inclusion list with signing key, install info); 3 launch conditions; MajorUpgrade; 19 files |
+
+## Not executed (requires Windows with Outlook)
 
 | Evidence | How to produce it | Requirement levels waiting on it |
 |---|---|---|
-| net48 test run | `dotnet test tests/SpamFilter.Tests` on Windows (runs net8.0 and net48) or the CI workflow | REQ-10/20 on .NET Framework |
-| VSTO build with signed manifests | `build\build.ps1` (Visual Studio Office workload) or `.github/workflows/windows-build.yml` | REQ-01, REQ-13 |
-| MSI build and MSI table dump | same | REQ-13, REQ-22 |
 | Install / upgrade / uninstall on 32-bit **and** 64-bit Outlook | `build\Test-Installation.ps1` | REQ-13, REQ-22 (level I) |
 | Live Outlook + IMAP tests | `docs/INTEGRATION_TESTING.md` | REQ-01, -02, -04, -07, -12, -14, -15, -17 (level O) |
 
-The Windows CI workflow was committed but could not be triggered: pushing the branch was refused because the Claude
-GitHub App has no access to the repository in this session.
+Windows CI defects found and fixed on the way to the green run (each is a separate commit):
+1. net48: 59 failures because the test host shadow-copies assemblies and SQLitePCLRaw's bundle only searched next to
+   the copy for `e_sqlite3.dll`. Fixed in Storage (`SqliteBootstrap`), since Office hosts can shadow-copy as well.
+2. NuGet NU1903: `SQLitePCLRaw.lib.e_sqlite3` 2.1.6 has a known high-severity vulnerability. Upgraded to
+   Microsoft.Data.Sqlite.Core 10.0.15 / SQLitePCLRaw 2.1.14; `dotnet list package --vulnerable` reports none.
+3. net48: a unit test (not product code) built a path containing NUL, which .NET Framework rejects.
+4. VSTO manifest task needs the VSTO runtime on the build machine (installed in CI; see docs/BUILD.md).
+5. WiX WIX0091: duplicate SetProperty action ids in Package.wxs.
 
 ## Deviations and notes recorded during implementation
 

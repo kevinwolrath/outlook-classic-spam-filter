@@ -1,0 +1,64 @@
+# Windows CI evidence: GitHub Actions run 46562303730 (commit 7353a15), windows-latest
+# https://github.com/kevinwolrath/outlook-classic-spam-filter/actions/runs/46562303730
+
+## Toolchain
+Version: 20261111.635
+Version: 20261123.321.1
+[36;1m& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -format text | Select-String 'displayName|installationVersion'[0m
+ Version:           10.0.404
+ OS Version:  10.0.26100
+   Manifest Version:    10.0.0/10.0.100
+
+## Tests
+Total tests: 156
+     Passed: 156
+Total tests: 155
+     Passed: 155
+Skipped! - Failed:     0, Passed:     0, Skipped:     8, Total:     8, Duration: 15 ms - SpamFilter.Outlook.IntegrationTests.dll (net48)
+
+## VSTO runtime on build agent
+[36;1mWrite-Host "vstor_redist exit code: $($p.ExitCode)"[0m
+vstor_redist exit code: 0
+C:\Windows\Microsoft.NET\assembly\GAC_MSIL\Microsoft.VisualStudio.Tools.Applications.Hosting\v4.0_10.0.0.0__b03f5f7f11d50a3a\Microsoft.VisualStudio.Tools.Applications.Hosting.dll
+
+## Add-in build, signing and MSI
+  SpamFilter.Outlook -> D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Outlook\bin\Release\SpamFilter.Outlook.dll
+##[warning]D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Installer\Package.wxs(41): warning WIX1076: ICE80: This 32Bit Package is using 64 bit Locator Type in RegLocator table entry VstoRuntime64Search
+##[warning]D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Installer\Package.wxs(47): warning WIX1076: ICE80: This 32Bit Package is using 64 bit Locator Type in RegLocator table entry VstoOffice64Search 
+##[warning]D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Installer\Package.wxs(53): warning WIX1076: ICE80: This 32Bit Package is using 64 bit Locator Type in RegLocator table entry VstoClickToRunSearc
+##[warning]D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Installer\Package.wxs(58): warning WIX1076: ICE80: This 32Bit Package is using 64 bit Locator Type in RegLocator table entry OutlookPath64Search
+##[warning]D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Installer\Package.wxs(64): warning WIX1076: ICE80: This 32Bit Package is using 64 bit Locator Type in RegLocator table entry OutlookBitness64Sea
+##[warning]D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Installer\Package.wxs(70): warning WIX1076: ICE80: This 32Bit Package is using 64 bit Locator Type in RegLocator table entry ClickToRunPlatformS
+##[warning]D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Installer\Package.wxs(89): warning WIX1076: ICE60: The file fls8cNo7w3NxaGuCtU694jlFPAUzu0 is not a Font, and its version is not a companion fil
+##[warning]D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\src\SpamFilter.Installer\Package.wxs(89): warning WIX1076: ICE60: The file flsKRRrsufO1GxOyHDThxqrntlwb.4 is not a Font, and its version is not a companion fil
+Installer: D:\a\outlook-classic-spam-filter\outlook-classic-spam-filter\artifacts\SpamFilterForOutlook-1.0.0.msi
+Manifest signing certificate: CN=SpamFilter for Outlook (manifest signing) [41A557E397B8D970389C065C6A621A420F68CE5A]
+SHA-256:   6943ADCB69AA86998889A04F241B68A591DA426CCDF6C0EE72BBCDFDD4276FCC
+
+## Decompiled MSI
+== Package
+
+Name        : Spam Filter for Outlook
+Version     : 1.0.0
+Scope       : perUser
+UpgradeCode : {5E0B7C1A-8D44-4F7E-9B1D-2C6A3F8E9D10}
+
+
+== Registry writes
+HKCU Software\Microsoft\Office\Outlook\Addins\SpamFilter.Outlook [Description] = Adaptive local spam filter for IMAP accounts
+HKCU Software\Microsoft\Office\Outlook\Addins\SpamFilter.Outlook [FriendlyName] = Spam Filter
+HKCU Software\Microsoft\Office\Outlook\Addins\SpamFilter.Outlook [LoadBehavior] = 3
+HKCU Software\Microsoft\Office\Outlook\Addins\SpamFilter.Outlook [Manifest] = file:///[INSTALLFOLDER]SpamFilter.Outlook.vsto|vstolocal
+HKCU Software\Microsoft\VSTO\Security\Inclusion\{4C7E2A9B-1D3F-4E58-9A6B-0F8C2D7E5B19} [Url] = file:///[INSTALLFOLDER]SpamFilter.Outlook.vsto
+HKCU Software\Microsoft\VSTO\Security\Inclusion\{4C7E2A9B-1D3F-4E58-9A6B-0F8C2D7E5B19} [PublicKey] = <RSAKeyValue><Modulus>qUvzXZzb8Qk5v5H39M2mTgnUhA6VQvtiKwtqSf7kPM1JkDZHvvvnFq+S+evSbelvH0B8fApD9IJMDMKDMl35bRvZ4YuK6AXsdwc2/68diXGmqIjWPdjmkrTDgzwn6T945r7aixOu57l7amHRKmBlSiahjuPDBCKCt0mP9Rfc2pN4KxC5HyQ2sq0O33v1pWIgx+tvZYiaKOFqQCsI8nXVr5KJt9Qufqy0Hjn2/Se9w4sslGdkctdFOyVI+IXCXzAxsBYiTgsXLg0CDwXB/MdYzRRJsrAGjRZFwlv0GQihm8gTnZXnv1kMsxE7hpZQgF2a/3VLFL/EacN90htE3dBWwRi4Wly3/aBWWiVsznWny8uNROXujd+GSfSw6aNJg2y/sDg/WO5TWqqwJbhliiqgubMW2FBGEj1Ts0rxyzk+6R3mz/pZv+DoVMreApRZcA2Qc4+o3UtUXw3bCuHtuUi0BZyAo8OFfHRYUjsuibMHIJWHd6XxkOnHy1vdy1GMoAZR</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>
+HKCU Software\SpamFilterForOutlook [InstallFolder] = [INSTALLFOLDER]
+HKCU Software\SpamFilterForOutlook [Version] = 1.0.0
+HKCU Software\SpamFilterForOutlook [OutlookPlatform] = [OUTLOOKPLATFORM]
+== Launch conditions
+Installed OR WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED
+Installed OR VSTORUNTIME64 OR VSTORUNTIME32 OR VSTOOFFICE64 OR VSTOOFFICE32 OR VSTOC2R
+Installed OR OUTLOOKEXE64 OR OUTLOOKEXE32
+== Upgrade
+<MajorUpgrade DowngradeErrorMessage="A newer version of Spam Filter for Outlook is already installed." Schedule="afterInstallFinalize" xmlns="http://wixtoolset.org/schemas/v4/wxs" />
+== Files
+19

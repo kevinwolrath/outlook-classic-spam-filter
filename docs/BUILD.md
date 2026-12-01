@@ -17,6 +17,9 @@
 * Windows 10/11 x64.
 * Visual Studio 2022 or 2026 (or Build Tools) with the **Office/SharePoint development** workload (provides the VSTO
   build targets, Office primary interop assemblies and VSTO runtime references) and **.NET desktop development**.
+* The Visual Studio 2010 Tools for Office runtime (normally present wherever Office is installed; on a build server
+  without Office install `vstor_redist.exe` — the VSTO manifest task loads `Microsoft.VisualStudio.Tools.Applications.Hosting`
+  from it).
 * .NET SDK 10.0 (the repository's `global.json` selects 10.0.100 or later; the frozen tests use a C# 14 extension member).
 * .NET 8 runtime for running the net8.0 test target.
 * PowerShell 5.1 or 7.
